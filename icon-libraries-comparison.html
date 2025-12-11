@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8 Icon Libraries Comparison</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/lucaburgio/iconoir@main/css/iconoir.css" rel="stylesheet">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 48px 40px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 42px;
+            margin-bottom: 16px;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin: 32px 0;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .tab-button {
+            padding: 16px 24px;
+            border: none;
+            background: #f3f4f6;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            color: #6b7280;
+            border-radius: 12px 12px 0 0;
+            transition: all 0.3s;
+            margin-bottom: -2px;
+        }
+
+        .tab-button:hover {
+            background: #e5e7eb;
+        }
+
+        .tab-button.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 40px;
+            background: #fafafa;
+            border-radius: 12px;
+            margin-bottom: 32px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-info {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            margin-bottom: 32px;
+            border-left: 6px solid #667eea;
+        }
+
+        .tab-info h3 {
+            color: #667eea;
+            margin-bottom: 16px;
+            font-size: 22px;
+        }
+
+        .tab-info p {
+            color: #4b5563;
+            font-size: 15px;
+            margin: 8px 0;
+        }
+
+        .tab-info code {
+            background: #f3f4f6;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #dc2626;
+        }
+
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 16px;
+        }
+
+        .icon-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 12px;
+            background: white;
+            border-radius: 12px;
+            cursor: pointer;
+            min-height: 120px;
+            border: 2px solid #e5e7eb;
+            transition: all 0.3s;
+        }
+
+        .icon-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(102, 126, 234, 0.25);
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-color: #667eea;
+        }
+
+        .icon-item i,
+        .icon-item span.material-icons {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .icon-item .icon-name {
+            font-size: 11px;
+            text-align: center;
+            color: #6b7280;
+            font-weight: 600;
+        }
+
+        .icon-item:hover .icon-name {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>8 Icon Libraries Comparison</h1>
+            <p>Free, Open Source, Commercial Use - With Live Previews</p>
+        </header>
+        <div class="content">
+            <h2 style="margin-bottom: 24px;">Live Icon Previews</h2>
+            <div class="tabs">
+                <button class="tab-button active" onclick="showTab('remix')">Remix Icon</button>
+                <button class="tab-button" onclick="showTab('bootstrap')">Bootstrap</button>
+                <button class="tab-button" onclick="showTab('fontawesome')">Font Awesome</button>
+                <button class="tab-button" onclick="showTab('material')">Material</button>
+                <button class="tab-button" onclick="showTab('tabler')">Tabler</button>
+                <button class="tab-button" onclick="showTab('iconoir')">Iconoir</button>
+                <button class="tab-button" onclick="showTab('feather')">Feather</button>
+                <button class="tab-button" onclick="showTab('ionicons')">Ionicons</button>
+            </div>
+
+            <div id="remix" class="tab-content active">
+                <div class="tab-info">
+                    <h3>Remix Icon - 2,800+ Icons</h3>
+                    <p><strong>License:</strong> Apache 2.0 | <strong>Website:</strong> <a href="https://remixicon.com"
+                            target="_blank" style="color: #667eea; text-decoration: underline;">remixicon.com</a></p>
+                    <p><strong>Usage:</strong> <code>&lt;i class="ri-home-line"&gt;&lt;/i&gt;</code></p>
+                </div>
+                <div class="icon-grid" id="remix-icons"></div>
+            </div>
+
+            <div id="bootstrap" class="tab-content">
+                <div class="tab-info">
+                    <h3>Bootstrap Icons - 2,000+ Icons</h3>
+                    <p><strong>License:</strong> MIT | <strong>Website:</strong> <a
+                            href="https://icons.getbootstrap.com" target="_blank"
+                            style="color: #667eea; text-decoration: underline;">icons.getbootstrap.com</a></p>
+                    <p><strong>Usage:</strong> <code>&lt;i class="bi bi-house"&gt;&lt;/i&gt;</code></p>
+                </div>
+                <div class="icon-grid" id="bootstrap-icons"></div>
+            </div>
+
+            <div id="fontawesome" class="tab-content">
+                <div class="tab-info">
+                    <h3>Font Awesome Free - 2,000+ Icons</h3>
+                    <p><strong>License:</strong> CC BY 4.0 & MIT | <strong>Website:</strong> <a
+                            href="https://fontawesome.com" target="_blank"
+                            style="color: #667eea; text-decoration: underline;">fontawesome.com</a></p>
+                    <p><strong>Usage:</strong> <code>&lt;i class="fas fa-home"&gt;&lt;/i&gt;</code></p>
+                </div>
+                <div class="icon-grid" id="fontawesome-icons"></div>
+            </div>
+
+            <div id="material" class="tab-content">
+                <div class="tab-info">
+                    <h3>Material Icons - 2,000+ Icons</h3>
+                    <p><strong>License:</strong> Apache 2.0 | <strong>Website:</strong> <a
+                            href="https://fonts.google.com/icons" target="_blank"
+                            style="color: #667eea; text-decoration: underline;">fonts.google.com/icons</a></p>
+                    <p><strong>Usage:</strong> <code>&lt;span class="material-icons"&gt;home&lt;/span&gt;</code></p>
+                </div>
+                <div class="icon-grid" id="material-icons"></div>
+            </div>
+
+            <div id="tabler" class="tab-content">
+                <div class="tab-info">
+                    <h3>Tabler Icons - 5,200+ Icons</h3>
+                    <p><strong>License:</strong> MIT | <strong>Website:</strong> <a href="https://tabler.io/icons"
+                            target="_blank" style="color: #667eea; text-decoration: underline;">tabler.io/icons</a></p>
+                    <p><strong>Usage:</strong> <code>&lt;i class="ti ti-home"&gt;&lt;/i&gt;</code></p>
+                </div>
+                <div class="icon-grid" id="tabler-icons"></div>
+            </div>
+
+            <div id="iconoir" class="tab-content">
+                <div class="tab-info">
+                    <h3>Iconoir - 1,500+ Icons</h3>
+                    <p><strong>License:</strong> MIT | <strong>Website:</strong> <a href="https://iconoir.com"
+                            target="_blank" style="color: #667eea; text-decoration: underline;">iconoir.com</a></p>
+                    <p><strong>Usage:</strong> <code>&lt;i class="iconoir-home"&gt;&lt;/i&gt;</code></p>
+                </div>
+                <div class="icon-grid" id="iconoir-icons"></div>
+            </div>
+
+            <div id="feather" class="tab-content">
+                <div class="tab-info">
+                    <h3>Feather Icons - 287 Icons</h3>
+                    <p><strong>License:</strong> MIT | <strong>Website:</strong> <a href="https://feathericons.com"
+                            target="_blank" style="color: #667eea; text-decoration: underline;">feathericons.com</a></p>
+                    <p><strong>Usage:</strong> <code>&lt;i data-feather="home"&gt;&lt;/i&gt;</code> + JS</p>
+                </div>
+                <div class="icon-grid" id="feather-icons"></div>
+            </div>
+
+            <div id="ionicons" class="tab-content">
+                <div class="tab-info">
+                    <h3>Ionicons - 1,300+ Icons</h3>
+                    <p><strong>License:</strong> MIT | <strong>Website:</strong> <a href="https://ionic.io/ionicons"
+                            target="_blank" style="color: #667eea; text-decoration: underline;">ionic.io/ionicons</a>
+                    </p>
+                    <p><strong>Usage:</strong> <code>&lt;ion-icon name="home"&gt;&lt;/ion-icon&gt;</code></p>
+                </div>
+                <div class="icon-grid" id="ionicons-icons"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const iconData = {
+            remix: ['home', 'user', 'settings', 'search', 'heart', 'star', 'mail', 'phone', 'message', 'notification', 'add', 'close', 'check', 'arrow-right', 'arrow-left', 'arrow-up', 'arrow-down', 'menu', 'more', 'filter', 'edit', 'delete', 'save', 'download', 'upload', 'share', 'link', 'external-link', 'attachment', 'file', 'folder', 'image', 'video', 'music', 'document', 'calendar', 'time', 'alarm', 'bookmark', 'flag', 'tag', 'price-tag', 'shopping-cart', 'shopping-bag', 'gift', 'wallet', 'bank-card', 'money-dollar', 'lock', 'unlock', 'key', 'shield', 'eye', 'eye-off', 'mic', 'mic-off', 'camera', 'camera-off', 'volume-up', 'volume-down', 'play', 'pause', 'stop', 'refresh', 'database', 'server', 'wifi', 'bluetooth', 'battery', 'flashlight'],
+            bootstrap: ['house', 'person', 'gear', 'search', 'heart', 'star', 'envelope', 'telephone', 'chat', 'bell', 'plus', 'x', 'check', 'arrow-right', 'arrow-left', 'arrow-up', 'arrow-down', 'list', 'three-dots', 'funnel', 'pencil', 'trash', 'floppy', 'download', 'upload', 'share', 'link', 'box-arrow-up-right', 'paperclip', 'file-earmark', 'folder', 'image', 'camera-video', 'music-note', 'file-text', 'calendar', 'clock', 'alarm', 'bookmark', 'flag', 'tag', 'cart', 'bag', 'gift', 'wallet', 'credit-card', 'currency-dollar', 'lock', 'unlock', 'key', 'shield', 'eye', 'eye-slash', 'mic', 'mic-mute', 'camera', 'volume-up', 'volume-down', 'play', 'pause', 'stop', 'arrow-clockwise', 'database', 'server', 'wifi', 'bluetooth', 'battery', 'lightbulb', 'sun', 'moon', 'cloud'],
+            fontawesome: ['home', 'user', 'cog', 'search', 'heart', 'star', 'envelope', 'phone', 'comment', 'bell', 'plus', 'times', 'check', 'arrow-right', 'arrow-left', 'arrow-up', 'arrow-down', 'bars', 'ellipsis-v', 'filter', 'edit', 'trash', 'save', 'download', 'upload', 'share', 'link', 'external-link-alt', 'paperclip', 'file', 'folder', 'image', 'video', 'music', 'file-alt', 'calendar', 'clock', 'bell', 'bookmark', 'flag', 'tag', 'shopping-cart', 'shopping-bag', 'gift', 'wallet', 'credit-card', 'dollar-sign', 'lock', 'unlock', 'key', 'shield-alt', 'eye', 'eye-slash', 'microphone', 'microphone-slash', 'camera', 'volume-up', 'volume-down', 'play', 'pause', 'stop', 'sync', 'database', 'server', 'wifi', 'bluetooth', 'battery-full', 'lightbulb', 'sun', 'moon', 'cloud'],
+            material: ['home', 'person', 'settings', 'search', 'favorite', 'star', 'mail', 'phone', 'message', 'notifications', 'add', 'close', 'check', 'arrow_forward', 'arrow_back', 'arrow_upward', 'arrow_downward', 'menu', 'more_vert', 'filter_list', 'edit', 'delete', 'save', 'download', 'upload', 'share', 'link', 'open_in_new', 'attach_file', 'description', 'folder', 'image', 'videocam', 'audiotrack', 'article', 'calendar_today', 'schedule', 'alarm', 'bookmark', 'flag', 'label', 'shopping_cart', 'shopping_bag', 'card_giftcard', 'account_balance_wallet', 'credit_card', 'attach_money', 'lock', 'lock_open', 'vpn_key', 'shield', 'visibility', 'visibility_off', 'mic', 'mic_off', 'camera_alt', 'volume_up', 'volume_down', 'play_arrow', 'pause', 'stop', 'refresh', 'storage', 'dns', 'wifi', 'bluetooth', 'battery_full', 'lightbulb', 'wb_sunny', 'brightness_3', 'cloud'],
+            tabler: ['home', 'user', 'settings', 'search', 'heart', 'star', 'mail', 'phone', 'message', 'bell', 'plus', 'x', 'check', 'arrow-right', 'arrow-left', 'arrow-up', 'arrow-down', 'menu-2', 'dots-vertical', 'filter', 'edit', 'trash', 'device-floppy', 'download', 'upload', 'share', 'link', 'external-link', 'paperclip', 'file', 'folder', 'photo', 'video', 'music', 'file-text', 'calendar', 'clock', 'alarm', 'bookmark', 'flag', 'tag', 'shopping-cart', 'shopping-bag', 'gift', 'wallet', 'credit-card', 'currency-dollar', 'lock', 'lock-open', 'key', 'shield', 'eye', 'eye-off', 'microphone', 'microphone-off', 'camera', 'volume', 'volume-2', 'player-play', 'player-pause', 'player-stop', 'refresh', 'database', 'server', 'wifi', 'bluetooth', 'battery', 'bulb', 'sun', 'moon', 'cloud'],
+            iconoir: ['home', 'user', 'settings', 'search', 'heart', 'star', 'mail', 'phone', 'chat-bubble-empty', 'bell', 'plus', 'cancel', 'check', 'arrow-right', 'arrow-left', 'arrow-up', 'arrow-down', 'menu', 'more-horiz', 'filter', 'edit-pencil', 'trash', 'floppy-disk', 'download', 'upload', 'share-android', 'link', 'open-new-window', 'attachment', 'page', 'folder', 'media-image', 'video-camera', 'music-note', 'page-edit', 'calendar', 'clock', 'alarm', 'bookmark', 'flag', 'tag', 'cart', 'handbag', 'gift', 'wallet', 'lock', 'lock-open', 'key', 'shield', 'eye', 'eye-off', 'mic', 'mic-mute', 'camera', 'camera-off', 'volume-high', 'volume-low', 'play', 'pause', 'stop', 'refresh', 'db', 'server', 'wifi', 'bluetooth', 'battery-75', 'light-bulb', 'sun-light', 'half-moon', 'cloud'],
+            feather: ['home', 'user', 'settings', 'search', 'heart', 'star', 'mail', 'phone', 'message-square', 'bell', 'plus', 'x', 'check', 'arrow-right', 'arrow-left', 'arrow-up', 'arrow-down', 'menu', 'more-vertical', 'filter', 'edit', 'trash-2', 'save', 'download', 'upload', 'share-2', 'link', 'external-link', 'paperclip', 'file', 'folder', 'image', 'video', 'music', 'file-text', 'calendar', 'clock', 'bell', 'bookmark', 'flag', 'tag', 'shopping-cart', 'shopping-bag', 'gift', 'credit-card', 'dollar-sign', 'lock', 'unlock', 'key', 'shield', 'eye', 'eye-off', 'mic', 'mic-off', 'camera', 'volume-2', 'volume-1', 'play', 'pause', 'square', 'refresh-cw', 'database', 'server', 'wifi', 'bluetooth', 'battery', 'sun', 'moon', 'cloud'],
+            ionicons: ['home', 'person', 'settings', 'search', 'heart', 'star', 'mail', 'call', 'chatbubble', 'notifications', 'add', 'close', 'checkmark', 'arrow-forward', 'arrow-back', 'arrow-up', 'arrow-down', 'menu', 'ellipsis-vertical', 'filter', 'create', 'trash', 'save', 'download', 'cloud-upload', 'share', 'link', 'open', 'attach', 'document', 'folder', 'image', 'videocam', 'musical-notes', 'newspaper', 'calendar', 'time', 'alarm', 'bookmark', 'flag', 'pricetag', 'cart', 'bag', 'gift', 'wallet', 'card', 'cash', 'lock-closed', 'lock-open', 'key', 'shield', 'eye', 'eye-off', 'mic', 'mic-off', 'camera', 'volume-high', 'volume-low', 'play', 'pause', 'stop', 'refresh', 'server', 'wifi', 'bluetooth', 'battery-full', 'bulb', 'sunny', 'moon', 'cloud']
+        };
+
+        function renderIcons(lib, prefix, suffix = '', isSpan = false) {
+            const container = document.getElementById(`${lib}-icons`);
+            if (!container) return;
+            container.innerHTML = '';
+            const icons = iconData[lib] || [];
+            icons.forEach(icon => {
+                const div = document.createElement('div');
+                div.className = 'icon-item';
+                div.onclick = () => copyClass(`${prefix}${icon}${suffix}`);
+                if (isSpan) {
+                    div.innerHTML = `<span class="material-icons">${icon}</span><span class="icon-name">${icon}</span>`;
+                } else {
+                    div.innerHTML = `<i class="${prefix}${icon}${suffix}"></i><span class="icon-name">${icon}</span>`;
+                }
+                container.appendChild(div);
+            });
+        }
+
+        function renderFeather() {
+            const container = document.getElementById('feather-icons');
+            if (!container) return;
+            container.innerHTML = '';
+            iconData.feather.forEach(icon => {
+                const div = document.createElement('div');
+                div.className = 'icon-item';
+                div.onclick = () => copyClass(`<i data-feather="${icon}"></i>`);
+                div.innerHTML = `<i data-feather="${icon}"></i><span class="icon-name">${icon}</span>`;
+                container.appendChild(div);
+            });
+            if (typeof feather !== 'undefined') feather.replace();
+        }
+
+        function renderIonicons() {
+            const container = document.getElementById('ionicons-icons');
+            if (!container) return;
+            container.innerHTML = '';
+            iconData.ionicons.forEach(icon => {
+                const div = document.createElement('div');
+                div.className = 'icon-item';
+                div.onclick = () => copyClass(`<ion-icon name="${icon}"></ion-icon>`);
+                div.innerHTML = `<ion-icon name="${icon}" style="font-size:36px;margin-bottom:12px;"></ion-icon><span class="icon-name">${icon}</span>`;
+                container.appendChild(div);
+            });
+        }
+
+        function copyClass(text) {
+            navigator.clipboard.writeText(text).then(() => alert(`Copied: ${text}`));
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            if (tabName === 'feather' && typeof feather !== 'undefined') setTimeout(() => feather.replace(), 100);
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            renderIcons('remix', 'ri-', '-line');
+            renderIcons('bootstrap', 'bi bi-');
+            renderIcons('fontawesome', 'fas fa-');
+            renderIcons('material', 'material-icons', '', true);
+            renderIcons('tabler', 'ti ti-');
+            renderIcons('iconoir', 'iconoir-');
+            renderFeather();
+            renderIonicons();
+        });
+    </script>
+</body>
+
+</html>
